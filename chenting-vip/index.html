@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陳庭 | 私人夜生活 — 尊榮預約</title>
+<meta name="description" content="10年資歷頂級酒店幹部陳庭，專為商務菁英提供私人帶桌服務。透明報價・精準配對・線上無縫控檯。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --g1:#F5D78E;--g2:#C9A84C;--g3:#8B6914;--g4:#4A3800;
+  --b0:#030303;--b1:#0A0A0A;--b2:#111111;--b3:#1A1A1A;--b4:#222222;
+  --t1:#E8E8E8;--t2:#A0A0A0;--t3:#606060;--t4:#3A3A3A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--b0);color:var(--t1);font-family:'Noto Sans TC',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* === CANVAS BG === */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* === INTRO === */
+#intro{position:fixed;inset:0;background:var(--b0);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease}
+#intro.out{opacity:0;pointer-events:none}
+.intro-crown{font-size:32px;color:var(--g2);animation:iUp 0.8s ease both}
+.intro-name{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,36px);color:var(--g1);letter-spacing:.2em;margin:12px 0 4px;animation:iUp 0.8s .15s ease both}
+.intro-en{font-size:9px;letter-spacing:.5em;color:var(--g3);text-transform:uppercase;animation:iUp 0.8s .3s ease both}
+.intro-bar{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent);margin:16px auto;animation:iBar 0.8s .5s ease forwards}
+.intro-tagline{font-size:10px;letter-spacing:.25em;color:var(--t3);animation:iUp 0.8s .6s ease both}
+@keyframes iUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iBar{from{width:0}to{width:160px}}
+
+/* === LAYOUT === */
+.wrap{position:relative;z-index:10;max-width:680px;margin:0 auto;padding:0 16px 80px}
+.gl{height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+.gl-sm{height:1px;background:linear-gradient(90deg,transparent,var(--g4),transparent);margin:20px 0}
+
+/* === CARD === */
+.card{background:var(--b1);border:1px solid rgba(201,168,76,.14);position:relative;overflow:hidden;margin-bottom:2px}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)}
+.card-body{padding:22px 20px}
+.cd{position:absolute;width:14px;height:14px;border-color:var(--g4);border-style:solid}
+.cd-tl{top:7px;left:7px;border-width:1px 0 0 1px}
+.cd-tr{top:7px;right:7px;border-width:1px 1px 0 0}
+.cd-bl{bottom:7px;left:7px;border-width:0 0 1px 1px}
+.cd-br{bottom:7px;right:7px;border-width:0 1px 1px 0}
+
+/* === HERO === */
+.hero{text-align:center;padding:56px 0 28px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g4);color:var(--g3);font-size:9px;letter-spacing:.35em;text-transform:uppercase;padding:5px 16px;margin-bottom:18px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(26px,7vw,42px);color:var(--g1);letter-spacing:.06em;line-height:1.2;margin-bottom:6px}
+.hero-sub{font-size:11px;color:var(--t3);letter-spacing:.18em;margin-bottom:22px}
+.hero-pills{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.hero-pill{font-size:10px;color:var(--t3);letter-spacing:.08em;display:flex;align-items:center;gap:5px}
+
+/* === STATS === */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.1);margin-bottom:20px}
+.stat{background:var(--b1);padding:20px 8px;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,34px);color:var(--g1);line-height:1;margin-bottom:5px}
+.stat-n em{font-size:.5em;font-style:normal;color:var(--g2)}
+.stat-l{font-size:9px;color:var(--t3);letter-spacing:.15em;text-transform:uppercase}
+
+/* === TYPE SWITCHER === */
+.type-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.1)}
+.tbtn{background:var(--b2);border:none;color:var(--t3);padding:14px 6px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:2px solid transparent}
+.tbtn .tp{font-size:9px;font-weight:400;color:var(--t4);letter-spacing:.04em;transition:color .25s}
+.tbtn.active{background:linear-gradient(180deg,#160F00,var(--b2));color:var(--g1);border-bottom-color:var(--g2)}
+.tbtn.active .tp{color:var(--g3)}
+.tbtn:hover:not(.active){background:var(--b3);color:var(--t2)}
+
+/* === FORM === */
+.fsec{padding:20px;border-bottom:1px solid rgba(201,168,76,.06)}
+.fsec:last-of-type{border-bottom:none}
+.flabel{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--g2);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.vselect{width:100%;background:var(--b3);border:1px solid rgba(201,168,76,.12);color:var(--t1);padding:11px 36px 11px 13px;font-family:'Noto Sans TC',sans-serif;font-size:13px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23C9A84C' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;transition:border-color .2s}
+.vselect:focus{border-color:var(--g2)}
+.saddr{font-size:10px;color:var(--t3);margin-top:7px;letter-spacing:.04em}
+
+.counter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counter-box{background:var(--b3);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:space-between;padding:4px}
+.cbtn{width:36px;height:36px;background:var(--b4);border:none;color:var(--t2);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cbtn:hover{background:var(--g4);color:var(--g1)}
+.cval{font-family:'Playfair Display',serif;font-size:18px;color:var(--g1);text-align:center;flex:1;letter-spacing:.05em}
+
+/* === RESULT === */
+.result-area{padding:24px 20px;background:linear-gradient(135deg,rgba(20,12,0,.9),rgba(10,10,10,.95));position:relative;transition:background 0.3s}
+.result-glow{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent);transition:background 0.3s}
+.result-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--t3);text-align:center;margin-bottom:6px}
+.result-total{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,52px);color:var(--g1);text-align:center;letter-spacing:.04em;line-height:1;margin-bottom:4px;transition:color 0.3s}
+.result-note{font-size:9px;color:var(--t4);text-align:center;letter-spacing:.1em;margin-bottom:16px}
+.result-per{background:var(--b3);border:1px solid rgba(201,168,76,.1);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-bottom:16px}
+.result-per-label{font-size:10px;color:var(--t3);letter-spacing:.1em}
+.result-per-val{font-family:'Playfair Display',serif;font-size:20px;color:var(--g2);transition:color 0.3s}
+
+.detail-toggle{width:100%;background:none;border:none;color:var(--t3);font-size:10px;letter-spacing:.15em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;font-family:'Noto Sans TC',sans-serif;transition:color .2s}
+.detail-toggle:hover{color:var(--g2)}
+#details-panel{max-height:0;overflow:hidden;transition:max-height .4s ease}
+#details-panel.open{max-height:500px}
+.detail-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}
+.detail-table tr{border-bottom:1px solid rgba(201,168,76,.06)}
+.detail-table td{padding:8px 4px;color:var(--t2)}
+.detail-table td:last-child{text-align:right;color:var(--t1)}
+
+/* === CTA BUTTON === */
+.cta-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--g3),var(--g2),var(--g1),var(--g2),var(--g3));background-size:200% 100%;border:none;color:var(--b0);font-family:'Noto Sans TC',sans-serif;font-size:15px;font-weight:900;letter-spacing:.12em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s;position:relative;overflow:hidden;margin-bottom:10px}
+.cta-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.cta-btn:hover{background-position:100% 0;box-shadow:0 0 30px rgba(201,168,76,.3)}
+.cta-btn:hover::before{left:100%}
+.cta-btn:active{transform:scale(.98)}
+.cta-note{text-align:center;font-size:9px;color:var(--t4);letter-spacing:.12em}
+
+/* === WHY SECTION === */
+.trust-card {
+  background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.95)), 
+              url('https://d2xsxph8kpxj0f.cloudfront.net/310519663588321689/5tZcEuVE7bANPGUdcyHY4e/trust-section-kC2qg4CdKp55WyLrwrmdcX.webp') center/cover no-repeat;
+}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,168,76,.06)}
+.why-cell{background:rgba(10, 10, 10, 0.65);backdrop-filter:blur(3px);padding:18px 16px}
+.why-icon{font-size:20px;color:var(--g2);margin-bottom:10px}
+.why-title{font-size:12px;font-weight:700;color:var(--g1);margin-bottom:5px;letter-spacing:.04em}
+.why-desc{font-size:10px;color:var(--t3);line-height:1.6;letter-spacing:.02em}
+
+/* === REVIEWS === */
+.testimonials-card {
+  background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.95)), 
+              url('https://d2xsxph8kpxj0f.cloudfront.net/310519663588321689/5tZcEuVE7bANPGUdcyHY4e/lounge-atmosphere-QjiQyjSgssJMX7Cbtiahn8.webp') center/cover no-repeat;
+  background-attachment: fixed;
+}
+.review-card{padding:18px 20px;border-bottom:1px solid rgba(201,168,76,.06);background:rgba(10, 10, 10, 0.5);backdrop-filter:blur(2px);}
+.review-card:last-child{border-bottom:none}
+.review-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.review-avatar{width:34px;height:34px;border:1px solid var(--g4);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--g2);flex-shrink:0}
+.review-name{font-size:12px;font-weight:700;color:var(--t1);letter-spacing:.04em}
+.review-stars{color:var(--g2);font-size:10px;letter-spacing:2px}
+.review-tag{margin-left:auto;font-size:9px;color:var(--t4);letter-spacing:.08em;border:1px solid var(--t4);padding:2px 7px}
+.review-text{font-size:11px;color:var(--t2);line-height:1.7;letter-spacing:.03em;font-style:italic}
+.review-text::before{content:'\201C';color:var(--g3);font-size:18px;font-family:'Playfair Display',serif;line-height:0;vertical-align:-4px;margin-right:3px}
+
+/* === GUIDE === */
+.step-row{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.step-num{width:28px;height:28px;border:1px solid var(--g3);color:var(--g2);font-family:'Playfair Display',serif;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-title{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:3px;letter-spacing:.04em}
+.step-desc{font-size:10px;color:var(--t3);line-height:1.6;letter-spacing:.02em}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:10px}
+.compare-table th{padding:10px 8px;color:var(--g2);font-weight:700;letter-spacing:.08em;border-bottom:1px solid rgba(201,168,76,.15);text-align:left}
+.compare-table td{padding:9px 8px;color:var(--t2);border-bottom:1px solid rgba(201,168,76,.05)}
+.compare-table tr:hover td{background:rgba(201,168,76,.03)}
+.highlight-cell{color:var(--g1)!important;font-weight:700}
+.overflow-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* === FAQ === */
+.faq-item{border-bottom:1px solid rgba(201,168,76,.06)}
+.faq-item:last-child{border-bottom:none}
+.faq-btn{width:100%;background:none;border:none;color:var(--t1);font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;padding:16px 20px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .2s}
+.faq-btn:hover{color:var(--g1)}
+.faq-btn i{color:var(--g3);font-size:10px;transition:transform .3s;flex-shrink:0}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-body.open{max-height:200px}
+.faq-content{padding:0 20px 16px;font-size:11px;color:var(--t3);line-height:1.8;letter-spacing:.03em}
+
+/* === BOTTOM CTA === */
+.bottom-cta{text-align:center;padding:32px 20px}
+.bottom-cta-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--g1);letter-spacing:.08em;margin-bottom:6px}
+.bottom-cta-sub{font-size:10px;color:var(--t3);letter-spacing:.15em;margin-bottom:20px}
+.line-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#00B900,#00D000);color:white;padding:14px 32px;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-decoration:none;transition:all .3s;box-shadow:0 8px 24px rgba(0,185,0,.2)}
+.line-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,185,0,.3)}
+.ig-link{display:block;margin-top:14px;font-size:10px;color:var(--t4);letter-spacing:.1em;text-decoration:none;transition:color .2s}
+.ig-link:hover{color:var(--g2)}
+
+/* === FLOAT LINE BTN === */
+.float-line{position:fixed;bottom:24px;right:20px;z-index:999;width:52px;height:52px;background:#00B900;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:all .3s;animation:floatPulse 2.5s infinite}
+.float-line:hover{transform:scale(1.1)}
+@keyframes floatPulse{0%,100%{box-shadow:0 6px 20px rgba(0,185,0,.3)}50%{box-shadow:0 6px 30px rgba(0,185,0,.6)}}
+@media(min-width:768px){.float-line{display:none}}
+
+/* === TOAST === */
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--b2);border:1px solid var(--g3);color:var(--t1);padding:10px 20px;font-size:12px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9998;white-space:nowrap}
+#toast.show{opacity:1}
+
+/* === SECTION HEADER === */
+.sec-header{padding:22px 20px 0}
+.sec-title{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--g2);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sec-title::before,.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g4))}
+.sec-title::before{background:linear-gradient(90deg,var(--g4),transparent)}
+
+/* === FADE IN === */
+.fi{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+/* === FOOTER === */
+.footer{text-align:center;padding:20px;font-size:9px;color:var(--t4);letter-spacing:.2em; margin-top:20px;}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="intro">
+  <div class="intro-crown">♛</div>
+  <div class="intro-name">陳庭</div>
+  <div class="intro-en">Private Nightlife Concierge</div>
+  <div class="intro-bar"></div>
+  <div class="intro-tagline">台北・頂級私人夜生活顧問</div>
+</div>
+
+<a href="https://tinyurl.com/4dyn35ca" target="_blank" class="float-line">
+  <i class="fab fa-line"></i>
+</a>
+
+<div id="toast"><i class="fas fa-check" style="color:var(--g2);margin-right:8px"></i><span id="toast-msg"></span></div>
+
+<div class="wrap">
+
+  <div class="hero fi">
+    <div class="hero-badge"><i class="fas fa-crown"></i> Private Member Service</div>
+    <h1 class="hero-title">陳庭夜生活顧問</h1>
+    <p class="hero-sub">TAIPEI EXCLUSIVE NIGHTLIFE CONCIERGE</p>
+    <div class="gl" style="margin-bottom:18px"></div>
+    <div class="hero-pills">
+      <span class="hero-pill"><i class="fas fa-shield-alt"></i> 10年資歷認證</span>
+      <span class="hero-pill"><i class="fas fa-eye-slash"></i> 私密透明報價</span>
+      <span class="hero-pill"><i class="fas fa-user-tie"></i> 商務菁英首選</span>
+      <span class="hero-pill"><i class="fas fa-star"></i> 新手全程陪同</span>
+    </div>
+  </div>
+
+  <div class="stats fi">
+    <div class="stat">
+      <div class="stat-n">10<em>年</em></div>
+      <div class="stat-l">頂級資歷</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">1000<em>+</em></div>
+      <div class="stat-l">服務組數</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">98<em>%</em></div>
+      <div class="stat-l">回流率</div>
+    </div>
+  </div>
+
+  <div class="card fi">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+
+    <div class="card-body" style="padding-bottom:0">
+      <div class="sec-title">費用試算</div>
+    </div>
+
+    <div style="padding:16px 20px 0">
+      <div class="flabel" style="margin-bottom:8px"><i class="fas fa-tag"></i> 選擇服務類型</div>
+      <p style="font-size:9px;color:var(--t4);letter-spacing:.08em;margin-bottom:10px">不確定怎麼選？<button onclick="scrollToGuide()" style="background:none;border:none;color:var(--g3);font-size:9px;letter-spacing:.08em;cursor:pointer;text-decoration:underline">查看選店指南</button></p>
+      <div class="type-row">
+        <button class="tbtn active" id="btn-formal" onclick="setType('formal')">
+          <span>✨ 禮服店</span>
+          <span class="tp">商務首選・$1,860/hr</span>
+        </button>
+        <button class="tbtn" id="btn-uniform" onclick="setType('uniform')">
+          <span>🔥 制服店</span>
+          <span class="tp">熱絡互動・$1,560/hr</span>
+        </button>
+        <button class="tbtn" id="btn-host" onclick="setType('host')">
+          <span>👔 男模會館</span>
+          <span class="tp">優質陪伴・$1,560/hr</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="fsec" style="margin-top:16px">
+      <div class="flabel"><i class="fas fa-map-marker-alt"></i> 指定店家 <span style="font-size:8px;color:var(--t4);font-weight:400;letter-spacing:.05em;margin-left:4px">（不確定可讓陳庭推薦）</span></div>
+      <select id="store-select" class="vselect"></select>
+      <div id="store-address" class="saddr"><i class="fas fa-info-circle" style="margin-right:5px;color:var(--g4)"></i>請選擇店家</div>
+    </div>
+
+    <div class="fsec">
+      <div class="counter-row">
+        <div>
+          <div class="flabel"><i class="fas fa-users"></i> 預計人數</div>
+          <div class="counter-box">
+            <button class="cbtn" onclick="updatePeople(-1)"><i class="fas fa-minus"></i></button>
+            <div id="display-people" class="cval">2 人</div>
+            <button class="cbtn" onclick="updatePeople(1)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div>
+          <div class="flabel"><i class="far fa-clock"></i> 預計時間</div>
+          <div class="counter-box">
+            <button class="cbtn" onclick="updateHours(-1)"><i class="fas fa-minus"></i></button>
+            <div id="display-hours" class="cval">2 時</div>
+            <button class="cbtn" onclick="updateHours(1)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-area" id="result-area">
+      <div class="result-glow" id="result-glow"></div>
+      <div class="result-label">預估基本總金額</div>
+      <div class="result-total" id="display-total">$0</div>
+      <div class="result-note">* 酒水另計，實際依現場確認</div>
+      <div class="result-per">
+        <span class="result-per-label">每人平均約</span>
+        <span class="result-per-val" id="display-per-person">$0</span>
+      </div>
+
+      <button class="detail-toggle" onclick="toggleDetails()">
+        <span id="details-text">查看收費明細</span>
+        <i id="details-icon" class="fas fa-chevron-down" style="font-size:9px;color:var(--g3)"></i>
+      </button>
+      <div id="details-panel">
+        <table class="detail-table">
+          <tr><td>公關陪伴服務（<span id="detail-girl-rate"></span> × <span id="detail-girl-people"></span>人 × <span id="detail-girl-hours"></span>hr）</td><td id="detail-girl-total"></td></tr>
+          <tr><td>包廂費（<span id="detail-room-type"></span>）</td><td id="detail-room-total"></td></tr>
+          <tr><td>少爺小費</td><td id="detail-waiter-total"></td></tr>
+          <tr><td>經理台服務</td><td id="detail-manager-total"></td></tr>
+          <tr><td>人頭費（$300 × <span id="detail-head-people"></span>人）</td><td id="detail-head-total"></td></tr>
+        </table>
+        <p style="font-size:9px;color:var(--t4);text-align:right;letter-spacing:.08em;margin-bottom:12px">* 酒水另計</p>
+      </div>
+
+      <button class="cta-btn" id="btn-submit" onclick="sendToLine()">
+        <i class="fab fa-line" style="font-size:18px"></i>
+        立即發送預約需求給陳庭
+      </button>
+      <div class="cta-note">通常 <span>15分鐘內</span> 回覆・完全免費諮詢</div>
+    </div>
+  </div>
+
+  <div class="card fi trust-card" style="margin-top:20px">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+    <div class="card-body" style="padding-bottom:12px">
+      <div class="sec-title">為何選擇陳庭</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-cell">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="why-title">透明報價</div>
+        <div class="why-desc">事前完整試算，現場零意外帳單，讓您消費得安心放心。</div>
+      </div>
+      <div class="why-cell">
+        <div class="why-icon"><i class="fas fa-bullseye"></i></div>
+        <div class="why-title">精準配對</div>
+        <div class="why-desc">10年經驗了解每間店特色，依需求推薦最適合的店家與公關。</div>
+      </div>
+      <div class="why-cell">
+        <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="why-title">商務接待</div>
+        <div class="why-desc">專為商務宴客設計，高質感環境，讓您在客戶面前展現品味。</div>
+      </div>
+      <div class="why-cell">
+        <div class="why-icon"><i class="fas fa-handshake"></i></div>
+        <div class="why-title">新手友善</div>
+        <div class="why-desc">第一次來不用擔心，陳庭協助把關，讓您輕鬆享受不踩雷。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fi testimonials-card" style="margin-top:20px">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+    <div class="card-body" style="padding-bottom:12px">
+      <div class="sec-title">客戶評價</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">W</div>
+        <div>
+          <div class="review-name">王先生・科技業主管</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-tag">商務接待</div>
+      </div>
+      <div class="review-text">帶外國客戶來，陳庭幫我安排得非常好。事前報價清楚，現場完全沒有被坑的感覺，客戶也很滿意。下次還會找他！</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">L</div>
+        <div>
+          <div class="review-name">Lin・第一次體驗</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-tag">新手初體驗</div>
+      </div>
+      <div class="review-text">完全是新手，陳庭從頭到尾解釋得很清楚，不會有被宰的感覺。安排的公關非常符合我的需求，超級值得！</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">陳總・傳統產業老闆</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-tag">定期回流</div>
+      </div>
+      <div class="review-text">跟了陳庭三年，每次帶客戶來都放心交給他。他懂得看場合，知道什麼客人要什麼，省了我很多麻煩。</div>
+    </div>
+  </div>
+
+  <div id="guide-section" class="card fi" style="margin-top:20px">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+    <div class="card-body">
+      <div class="sec-title">新手完整指南</div>
+      <div style="margin-top:18px">
+        <div class="flabel" style="margin-bottom:14px"><i class="fas fa-list-ol"></i> 帶桌完整流程</div>
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div><div class="step-title">私訊陳庭說明需求</div><div class="step-desc">告知人數、預算、偏好類型，陳庭幫您規劃最適合的方案</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div><div class="step-title">確認報價與店家</div><div class="step-desc">陳庭提供透明報價單，確認後預約包廂，完全無隱藏費用</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div><div class="step-title">線上即時無縫控檯</div><div class="step-desc">陳庭為您精準打點行前細節，透過線上連線與現場幹部無縫配合，協助把關節奏，讓您輕鬆享受。</div></div>
+        </div>
+        <div class="step-row" style="margin-bottom:0">
+          <div class="step-num">4</div>
+          <div><div class="step-title">結束後回饋與下次規劃</div><div class="step-desc">陳庭記錄您的喜好，下次安排更精準，越來越懂您的需求</div></div>
+        </div>
+      </div>
+
+      <div class="gl-sm"></div>
+
+      <div class="flabel" style="margin-bottom:12px"><i class="fas fa-table"></i> 店型比較</div>
+      <div class="overflow-x">
+        <table class="compare-table" style="min-width:420px">
+          <thead>
+            <tr>
+              <th style="width:22%">比較項目</th>
+              <th style="color:#a855f7">🔥 制服店</th>
+              <th style="color:var(--g1)">✨ 禮服店</th>
+              <th style="color:#ec4899">👗 便服店</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="color:var(--t3)">特色風格</td><td>主題熱舞與派對氣氛</td><td>最常見・商務首選</td><td>公關外在條件高</td></tr>
+            <tr><td style="color:var(--t3)">適合族群</td><td>朋友聚會</td><td class="highlight-cell">商務接待 ★</td><td>高端娛樂</td></tr>
+            <tr><td style="color:var(--t3)">消費水平</td><td>中</td><td>中高</td><td>高</td></tr>
+            <tr><td style="color:var(--t3)">新手友善</td><td style="color:#4ade80">★★★★</td><td style="color:#4ade80">★★★★★</td><td style="color:#4ade80">★★★</td></tr>
+            <tr><td style="color:var(--t3)">營業時間</td><td>20:00-08:00</td><td>15:00-07:00</td><td>15:00-07:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:9px;color:var(--t4);text-align:right;margin-top:8px;letter-spacing:.06em">* 不確定選哪種？直接問陳庭，他會幫你決定！</p>
+    </div>
+  </div>
+
+  <div class="card fi" style="margin-top:20px">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+    <div class="card-body" style="padding-bottom:12px">
+      <div class="sec-title">常見問題</div>
+    </div>
+    <div id="faq-container">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(0)">第一次去酒店，會不會被坑錢？<i class="fas fa-chevron-down faq-icon"></i></button>
+        <div class="faq-body"><div class="faq-content">完全不用擔心！陳庭會在事前提供完整的費用明細，包含包廂費、坐檯費、人頭費等所有費用一次說清楚。現場不會有任何意外帳單，這是陳庭最重視的服務承諾。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(1)">帶商務客戶去，場合適合嗎？<i class="fas fa-chevron-down faq-icon"></i></button>
+        <div class="faq-body"><div class="faq-content">禮服店是台灣最常見的商務接待場所，包廂私密、環境高檔、公關氣質佳，非常適合帶重要客戶。陳庭有豐富的商務接待經驗，會幫您選最適合的店家和包廂，讓您在客戶面前展現品味。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(2)">預算大概要準備多少？<i class="fas fa-chevron-down faq-icon"></i></button>
+        <div class="faq-body"><div class="faq-content">可以用上方的試算工具先估算基本費用。一般2人2小時的禮服店，基本費用約 $12,000-$15,000（不含酒水）。陳庭可以依您的預算幫您規劃最划算的方案，讓每分錢都花在刀口上。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(3)">可以指定公關類型嗎？<i class="fas fa-chevron-down faq-icon"></i></button>
+        <div class="faq-body"><div class="faq-content">可以！告訴陳庭您的偏好（例如：氣質型、活潑型、特定外型等），他會幫您在店內挑選最符合需求的公關。10年帶桌經驗，選人眼光非常準確，讓您玩得盡興。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(4)">私訊後多久會回覆？<i class="fas fa-chevron-down faq-icon"></i></button>
+        <div class="faq-body"><div class="faq-content">陳庭通常在15分鐘內回覆LINE訊息（深夜或特殊情況除外）。如果是臨時決定當天要去，也歡迎直接私訊，陳庭會盡力幫您安排！</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fi" style="margin-top:20px">
+    <div class="cd cd-tl"></div><div class="cd cd-tr"></div>
+    <div class="cd cd-bl"></div><div class="cd cd-br"></div>
+    <div class="bottom-cta">
+      <div class="bottom-cta-title">準備好了嗎？</div>
+      <div class="bottom-cta-sub">PRIVATE CONSULTATION · TRANSPARENT PRICING · BEGINNER FRIENDLY</div>
+      <a href="https://tinyurl.com/4dyn35ca" target="_blank" class="line-btn">
+        <i class="fab fa-line" style="font-size:20px"></i> 加LINE免費諮詢陳庭
+      </a>
+      <a href="https://www.instagram.com/ypps_" target="_blank" class="ig-link">
+        <i class="fab fa-instagram"></i> 追蹤 @ypps_ 看更多八大知識
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div style="color:var(--g3); font-size:11px; margin-bottom:8px; font-weight:700; letter-spacing:0.1em;">
+      禁止酒駕 🚫 未滿十八歲禁止飲酒・本網站僅服務年滿 18 歲之成年人
+    </div>
+    © 2026 CHEN TING PRIVATE CONCIERGE · ALL RIGHTS RESERVED
+  </div>
+</div>
+
+<script>
+// === 粒子背景 ===
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  class Particle {
+    constructor(){
+      this.x = Math.random()*W;
+      this.y = Math.random()*H;
+      this.r = Math.random()*1.2+0.3;
+      this.vx = (Math.random()-.5)*0.3;
+      this.vy = (Math.random()-.5)*0.3;
+      this.alpha = Math.random()*0.4+0.05;
+      this.gold = Math.random() > 0.5;
+    }
+    update(){
+      this.x += this.vx; this.y += this.vy;
+      if(this.x<0) this.x=W; if(this.x>W) this.x=0;
+      if(this.y<0) this.y=H; if(this.y>H) this.y=0;
+    }
+    draw(){
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fillStyle = this.gold
+        ? `rgba(201,168,76,${this.alpha})`
+        : `rgba(245,215,142,${this.alpha*0.5})`;
+      ctx.fill();
+    }
+  }
+  for(let i=0;i<120;i++) particles.push(new Particle());
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<100){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(139,105,20,${0.06*(1-dist/100)})`;
+          ctx.lineWidth=0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    particles.forEach(p=>{ p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// === 入場動畫 ===
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('intro').classList.add('out');
+    setTimeout(()=>{ document.getElementById('intro').style.display='none'; }, 1000);
+  }, 2200);
+});
+
+// === 狀態與資料 ===
+let state = { type:'formal', people:2, hours:2, isDetailsOpen:false };
+window.currentTotal = 0;
+window.currentPerPerson = 0;
+
+const PRICES = {
+  formal:  { girl:1860, getRoomPrice:(p)=>p<=2?2500:p<=4?3000:3500+Math.floor((p-5)/2)*500 },
+  uniform: { girl:1560, getRoomPrice:()=>1500 },
+  host:    { girl:1560, getRoomPrice:(p)=>p<=2?2500:p<=4?3000:3500+Math.floor((p-5)/2)*500 },
+  common:  { head:300, waiter:1000, manager:2000 }
+};
+
+const STORES = {
+  formal:[
+    {name:"請陳庭幫我推薦（最推薦）",address:"✦ 為您安排最適合的優質店家，商務接待首選"},
+    {name:"FOCUS會所",address:"忠孝東路四段197號10樓"},
+    {name:"紫藤 (紫藤會所)",address:"忠孝東路四段209號3樓"},
+    {name:"百達妃麗",address:"林森北路50號"},
+    {name:"首席",address:"林森北路410號2樓"},
+    {name:"皇家",address:"林森北路413號1樓"},
+    {name:"金荷",address:"復興北路99號5樓"},
+    {name:"龍昇龍承",address:"錦州街48號3樓"},
+    {name:"特蘭斯",address:"長春路31號5樓"},
+    {name:"新濠 (原萬豪)",address:"民生東路一段25號B1"},
+    {name:"維多利亞 (威斯丁)",address:"忠孝東路四段107號10樓"},
+    {name:"香閣里拉",address:"忠孝東路四段270號B1"}
+  ],
+  uniform:[
+    {name:"請陳庭幫我推薦（最推薦）",address:"✦ 為您安排最熱門的制服店"},
+    {name:"皇冠制服",address:"錦州街48號2樓"},
+    {name:"金聰制服",address:"林森北路409號2樓"}
+  ],
+  host:[
+    {name:"請陳庭幫我推薦（最推薦）",address:"✦ 為您安排最優質男模"},
+    {name:"502男模",address:"錦州街50號2樓"},
+    {name:"M男模",address:"民生東路一段77號"},
+    {name:"Yes男模",address:"錦州街17號2樓"}
+  ]
+};
+
+const fmt = n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const $  = id=>document.getElementById(id);
+
+function showToast(msg){
+  $('toast-msg').textContent=msg;
+  $('toast').classList.add('show');
+  setTimeout(()=>$('toast').classList.remove('show'),3000);
+}
+
+function updateStoreOptions(){
+  const sel=$('store-select'), stores=STORES[state.type];
+  sel.innerHTML='';
+  stores.forEach((s,i)=>{ const o=document.createElement('option'); o.value=i; o.text=s.name; sel.appendChild(o); });
+  sel.onchange=function(){ $('store-address').innerHTML=`<i class="fas fa-map-marker-alt" style="margin-right:5px;color:var(--g4)"></i>${STORES[state.type][this.value].address}`; };
+  sel.onchange();
+}
+
+function updateStyles(){
+  ['formal','uniform','host'].forEach(t=>{ $('btn-'+t).classList.remove('active'); });
+  $('btn-'+state.type).classList.add('active');
+
+  const ra=$('result-area'), rg=$('result-glow'), pp=$('display-per-person'), rt=$('display-total');
+  if(state.type==='formal'){
+    ra.style.background='linear-gradient(135deg,rgba(20,12,0,.9),rgba(10,10,10,.95))';
+    rg.style.background='linear-gradient(90deg,transparent,var(--g2),transparent)';
+    pp.style.color='var(--g2)';
+    rt.style.color='var(--g1)';
+  } else if(state.type==='uniform'){
+    ra.style.background='linear-gradient(135deg,rgba(15,0,20,.9),rgba(10,10,10,.95))';
+    rg.style.background='linear-gradient(90deg,transparent,#a855f7,transparent)';
+    pp.style.color='#a855f7';
+    rt.style.color='#c084fc';
+  } else {
+    ra.style.background='linear-gradient(135deg,rgba(0,10,20,.9),rgba(10,10,10,.95))';
+    rg.style.background='linear-gradient(90deg,transparent,#60a5fa,transparent)';
+    pp.style.color='#60a5fa';
+    rt.style.color='#93c5fd';
+  }
+}
+
+// === 數字跳動動畫 ===
+function animateValue(obj, start, end, duration) {
+  let startTimestamp = null;
+  const step = (timestamp) => {
+    if (!startTimestamp) startTimestamp = timestamp;
+    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+    const easeOut = 1 - Math.pow(1 - progress, 4);
+    const currentVal = Math.floor(easeOut * (end - start) + start);
+    
+    obj.textContent = '$' + currentVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (progress < 1) window.requestAnimationFrame(step);
+    else obj.textContent = '$' + fmt(end); 
+  };
+  window.requestAnimationFrame(step);
+}
+
+function calculateAndUpdate(){
+  const s=PRICES[state.type];
+  const gt=s.girl*state.people*state.hours;
+  const rt=s.getRoomPrice(state.people);
+  const ht=PRICES.common.head*state.people;
+  const wt=PRICES.common.waiter, mt=PRICES.common.manager;
+  const total=gt+rt+ht+wt+mt;
+  const per=Math.ceil(total/state.people);
+
+  $('display-people').textContent=state.people+' 人';
+  $('display-hours').textContent=state.hours+' 時';
+  
+  // 執行跳動動畫
+  animateValue($('display-total'), window.currentTotal, total, 800);
+  animateValue($('display-per-person'), window.currentPerPerson, per, 800);
+
+  $('detail-girl-rate').textContent='$'+fmt(s.girl);
+  $('detail-girl-people').textContent=state.people;
+  $('detail-girl-hours').textContent=state.hours;
+  $('detail-girl-total').textContent='$'+fmt(gt);
+  $('detail-room-type').textContent=state.type==='uniform'?'固定費用':'依人數安排';
+  $('detail-room-total').textContent='$'+fmt(rt);
+  $('detail-waiter-total').textContent='$'+fmt(wt);
+  $('detail-manager-total').textContent='$'+fmt(mt);
+  $('detail-head-people').textContent=state.people;
+  $('detail-head-total').textContent='$'+fmt(ht);
+  
+  window.currentTotal = total;
+  window.currentPerPerson = per;
+}
+
+function setType(t){ state.type=t; updateStyles(); updateStoreOptions(); calculateAndUpdate(); }
+function updatePeople(c){ let n=state.people+c; if(n>=1&&n<=20){state.people=n;calculateAndUpdate();} }
+function updateHours(c){ let n=state.hours+c; if(n>=2&&n<=12){state.hours=n;calculateAndUpdate();} }
+
+function toggleDetails(){
+  state.isDetailsOpen=!state.isDetailsOpen;
+  const p=$('details-panel'), i=$('details-icon'), t=$('details-text');
+  if(state.isDetailsOpen){ p.classList.add('open'); i.className='fas fa-chevron-up faq-icon'; t.textContent='收起明細'; }
+  else { p.classList.remove('open'); i.className='fas fa-chevron-down faq-icon'; t.textContent='查看收費明細'; }
+}
+
+function toggleFaq(idx){
+  const items=document.querySelectorAll('#faq-container .faq-body');
+  const icons=document.querySelectorAll('#faq-container .faq-icon');
+  const isOpen=items[idx].classList.contains('open');
+  items.forEach(x=>x.classList.remove('open'));
+  icons.forEach(x=>x.style.transform='rotate(0deg)');
+  if(!isOpen){ items[idx].classList.add('open'); icons[idx].style.transform='rotate(180deg)'; }
+}
+
+function scrollToGuide(){ document.getElementById('guide-section').scrollIntoView({behavior:'smooth'}); }
+
+function sendToLine(){
+  const tn=state.type==='formal'?'禮服店':state.type==='uniform'?'制服店':'男模會館';
+  let msg=`哈囉陳庭！我在網站上使用了試算機：\n\n`;
+  msg+=`📌 需求類型：${tn}\n👥 預計人數：${state.people} 人\n⏱ 預計時間：${state.hours} 小時\n💰 預估總價：$${fmt(window.currentTotal)}\n\n請幫我建議合適的店家與包廂，謝謝！`;
+  
+  const ta=document.createElement('textarea');
+  ta.value=msg; ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); showToast('明細已複製！加入 LINE 後請貼上發送'); }
+  catch(e){ showToast('正在前往 LINE...'); }
+  document.body.removeChild(ta);
+  
+  // ✅ 使用 window.location.href 直接跳轉
+  setTimeout(()=>{ window.location.href='https://tinyurl.com/4dyn35ca'; }, 1500);
+}
+
+function initFadeIn(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('v'); });
+  },{threshold:0.08});
+  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+}
+
+window.onload=()=>{ updateStoreOptions(); calculateAndUpdate(); initFadeIn(); };
+</script>
+</body>
+</html>
